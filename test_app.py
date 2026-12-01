@@ -1,8 +1,14 @@
-from app import app 
-def test_home():
-    response = app.test_client().get("/")
-    assert response.stutes_code ==200
+from app import app
 
-def test_health():
-    response = app.test_client().get("/health")
-    assert response.stutes_code ==200
+
+def test_home_status_code():
+    client = app.test_client()
+    response = client.get("/")
+    assert response.status_code == 200
+
+
+def test_home_message():
+    client = app.test_client()
+    response = client.get("/")
+    data = response.get_json()
+    assert data["status"] == "Application running successfully"

@@ -1,12 +1,12 @@
 from flask import Flask, jsonify
+
 app = Flask(__name__)
+
+
 @app.route("/")
 def home():
-    return jsonify({
+    return jsonify({"status": "Application running successfully"})
 
 
-        "message":"wELCOME TO DEVOPS CI CD PROJECT"
-        "STUTES":"Application runninf sucessfully"
-
-    })
-@app.route("/health")
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
