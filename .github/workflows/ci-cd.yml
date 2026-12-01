@@ -1,7 +1,10 @@
-name: CI/CD Pipeline
+name: Python CI-CD Pipeline
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
@@ -24,6 +27,8 @@ jobs:
           echo "---- requirements.txt ka content ----"
           cat requirements.txt
           pip install -r requirements.txt
+          pip install pytest
+          python -m pytest --version
           echo "---- installed packages ----"
           pip list
 
